@@ -65,6 +65,15 @@ Kotlin and Compose versions match Tajji central (`~/work/tajji/central`) so both
 - The Gradle daemon runs on JetBrains Runtime 25 (`gradle/gradle-daemon-jvm.properties`, as central). Upgrade the
   wrapper with `./gradlew wrapper --gradle-version <v> --gradle-distribution-sha256-sum <sha>`, never by hand.
 
+## Dependency updates
+
+- **Read the release notes of every updated entry before you bump it** (GitHub releases or changelog). This
+  includes Gradle, AGP, Kotlin, Compose and plugins.
+- Look for breaking changes, deprecations and migration steps. Fix the code in the same change.
+- Skip no entry, also for patch bumps. Skipped versions: read every release in between.
+- Put the notable changes in the commit body. If a note has no impact, write "no impact".
+- Then run the checks in Commands (`jvmTest testAndroidHostTest`, `ktfmtCheck`, `:app:android:assembleDebug`).
+
 ## Architecture rules
 
 - **MVI.** Each screen has a contract interface with `Event : UiEvent`, `State : UiState` and `Effect : UiEffect`
