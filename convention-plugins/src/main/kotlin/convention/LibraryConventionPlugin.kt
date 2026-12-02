@@ -23,7 +23,13 @@ class LibraryConventionPlugin : Plugin<Project> {
                 > {
                     // AGP 9 needs a unique namespace per module.
                     namespace = androidNamespace
-                    compileSdk = libs.versions.android.compileSdk.get().toInt()
+                    // CMP 1.13 requires compileSdk 37.1.
+                    compileSdk {
+                        version =
+                            release(libs.versions.android.compileSdk.get().toInt()) {
+                                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+                            }
+                    }
                     minSdk = libs.versions.android.minSdk.get().toInt()
                     withHostTest {}
                 }

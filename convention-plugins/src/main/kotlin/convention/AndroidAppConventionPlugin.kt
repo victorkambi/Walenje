@@ -19,7 +19,13 @@ class AndroidAppConventionPlugin : Plugin<Project> {
             apply<FormattingConventionPlugin>()
 
             extensions.configure<ApplicationExtension> {
-                compileSdk = libs.versions.android.compileSdk.get().toInt()
+                // CMP 1.13 requires compileSdk 37.1.
+                compileSdk {
+                    version =
+                        release(libs.versions.android.compileSdk.get().toInt()) {
+                            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+                        }
+                }
                 defaultConfig {
                     minSdk = libs.versions.android.minSdk.get().toInt()
                     targetSdk = libs.versions.android.targetSdk.get().toInt()
