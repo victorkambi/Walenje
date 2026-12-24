@@ -25,7 +25,7 @@ The name is Swahili/Sheng for *wallet*, pronounced `[wah-leh-nje]`. It is a work
 
 ## Tech stack
 
-- [Kotlin](https://kotlinlang.org/) 2.4 and [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform.html) for shared logic across Android and iOS (plus a desktop JVM build for development)
+- [Kotlin](https://kotlinlang.org/) 2.5 and [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform.html) for shared logic across Android and iOS (plus a desktop JVM build for development)
 - [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform) for UI, with [Material 3](https://m3.material.io/components) components
 - [Compose Navigation](https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-navigation-routing.html) with type-safe, serializable routes
 - [Koin](https://github.com/InsertKoinIO/koin) for dependency injection
