@@ -23,5 +23,8 @@ class FormattingConventionPlugin : Plugin<Project> {
             }
 
             dependencies { "ktfmt"(libs.ktfmt) }
+
+            // Every module and the root apply this plugin.
+            registerCheckFast()
         }
 }

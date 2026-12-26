@@ -54,7 +54,8 @@ Kotlin and Compose versions match Tajji central (`~/work/tajji/central`) so both
 
   Change a setting in the convention plugin, not in each module. Build-wide constants (JDK, root namespace) live in
   `ProjectBuild` (`Project.kt`). A new plugin needs a class, a `gradlePlugin` entry and a catalog entry.
-- iOS targets are opt-in: `-Pwalenje.ios=true` (CI and the Xcode build phase pass it). Without it Gradle skips
+- iOS targets are opt-in: an iOS task name turns them on, or `-Pwalenje.ios=true` (CI and the Xcode build phase pass
+  it; `build` and `check` need it). Without iOS Gradle skips
   Kotlin/Native entirely.
 - Release targets are Android and iOS. The JVM target exists for `:app:desktop:hotRunJvm` and fast tests only. Don't
   add macOS, desktop packaging or other targets unless asked.
@@ -108,9 +109,10 @@ release binaries for every iOS target.
 ```sh
 ./gradlew :app:android:assembleDebug          # Android APK (installDebug to put it on a device or emulator)
 ./gradlew :app:desktop:hotRunJvm              # desktop dev app with Compose Hot Reload
-./gradlew jvmTest testAndroidHostTest         # tests on JVM and Android (fast loop)
+./gradlew checkFast                           # daily check: tests, ktfmt, Android debug compile
+./gradlew jvmTest testAndroidHostTest         # tests on JVM and Android
 ./gradlew :feature:onboarding:jvmTest         # one module's tests
-./gradlew -Pwalenje.ios=true iosSimulatorArm64Test   # tests on the iOS simulator
+./gradlew iosSimulatorArm64Test               # tests on the iOS simulator
 ./gradlew ktfmtCheck                          # formatting check (ktfmtFormat to fix; add -Pwalenje.ios=true
                                               # to cover iOS sources)
 ./cleanup.sh                                  # build output, Xcode user data, Kotlin/Native temp leftovers
